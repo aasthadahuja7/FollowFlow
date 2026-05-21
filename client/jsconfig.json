@@ -1,11 +1,12 @@
 {
     "compilerOptions": {
-      "baseUrl": ".",
+      // "baseUrl": ".",
+      "ignoreDeprecations": "5.0",
       "paths": {
         "@/*": ["./src/*"],
         "@/components": ["./src/components"],
         "@/libs": ["./src/libs"],
-        "@/pages": ["./src/pages"],
+        "@/pages": ["./src/pages"]
       }
     }
   }
