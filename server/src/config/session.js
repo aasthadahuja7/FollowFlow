@@ -14,17 +14,16 @@ require("dotenv").config();
 
 // const redisStore = new RedisStore({
 //   client: redisClient,
-//   prefix: 'sanzCRM:',
+//   prefix: 'FollowFlow:',
 // });
 
-const mongoStore = new MongoStore({
+const mongoStore = MongoStore.create({
   mongoUrl: process.env.MONGODB_URI,
-  mongooseConnection: connection,
   collectionName: 'sessions',
 });
 
 module.exports = session({
-  name: "snaz_0ozQd8310",
+  name: "followflow_session",
   secret: process.env.SECRET_KEY,
   resave: false,
   saveUninitialized: false,

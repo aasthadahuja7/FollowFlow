@@ -24,7 +24,7 @@ transporter.verify((error, success) => {
 // Function to send a verification email with a verification link
 const sendVerificationEmail = async (email, verificationLink) => {
   const mailOptions = {
-    from: 'no-reply@snz.ark',
+    from: 'no-reply@followflow.io',
     to: email,
     subject: 'Welcome! Please verify your Email :)',
     html: `<p>Click on the link to confirm your registration</p><a href="${verificationLink}">HERE</a>`,

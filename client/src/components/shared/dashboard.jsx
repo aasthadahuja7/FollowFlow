@@ -83,11 +83,11 @@ export function Dash({
               )}>
               {isCollapsed ? (
                 <Tooltip>
-                  <TooltipTrigger>💼</TooltipTrigger>
-                  <TooltipContent side="right">sanzCRM</TooltipContent>
+                  <TooltipTrigger>🌊</TooltipTrigger>
+                  <TooltipContent side="right">FollowFlow</TooltipContent>
                 </Tooltip>
               ) : (
-                "sanzCRM 💼"
+                "FollowFlow 🌊"
               )}
             </div>
           </div>

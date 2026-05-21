@@ -9,7 +9,7 @@ This guide outlines how to get started and contribute code to this project.
 
 First of all, you will need to have a copy of the Github repository on your own account so you could add changes to it to then request adding your contributions to the main project repository.
 
-1. Visit the project [repository](https://github.com/spytech-arkx/mern-crm) on GitHub.
+1. Visit the project [repository](https://github.com/spytech-arkx/followflow) on GitHub.
 2. Click on the "Fork" button in the top right corner. This creates your own copy of the repository.
 
    ![](https://im.gurl.eu.org/file/51d054586606580d2a5d0.png)

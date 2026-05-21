@@ -142,6 +142,12 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
       />
       <NavItem
         icon={FaUsers}
+        label="Leads"
+        to="/leads"
+        isSidebarOpen={isSidebarOpen}
+      />
+      <NavItem
+        icon={FaUsers}
         label="Contacts"
         to="/contacts"
         isSidebarOpen={isSidebarOpen}
@@ -153,18 +159,9 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
         isSidebarOpen={isSidebarOpen}
       />
       <NavItem icon={FaListUl} label="Tasks" to="/tasks" isSidebarOpen={isSidebarOpen} />
-      <NavItem
-        icon={PiKanbanBold}
-        label="Kanban"
-        to="/kanban"
-        isSidebarOpen={isSidebarOpen}
-      />
 
       <Divider m={4} />
 
-      <NavItem label="Emails" isSidebarOpen={isSidebarOpen} />
-      <NavItem label="Chat" isSidebarOpen={isSidebarOpen} />
-      <NavItem label="Calendar" isSidebarOpen={isSidebarOpen} />
       <NavItem label="More..." isSidebarOpen={isSidebarOpen} />
 
       <Box

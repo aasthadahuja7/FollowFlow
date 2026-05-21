@@ -22,8 +22,11 @@ exports.getLeadById = async (req, res) => {
 
 exports.createLeads = async (req, res) => {
   try {
-    const writeData = await writeLeads(req.body, 'insertOne');
-    res.status(201).json({ type: 'write_insert', result: writeData, message: 'Created.' });
+    const data = Array.isArray(req.body)
+      ? req.body.map((item) => ({ ...item, createdBy: req.user._id, modifiedBy: req.user._id }))
+      : { ...req.body, createdBy: req.user._id, modifiedBy: req.user._id };
+    const writeData = await writeLeads(data, "insertOne");
+    res.status(201).json({ type: "write_insert", result: writeData, message: "Created." });
   } catch (err) {
     handleError(err, res);
   }
@@ -31,9 +34,10 @@ exports.createLeads = async (req, res) => {
 
 exports.updateLead = async (req, res) => {
   try {
-    const writeData = await writeLeads(req.body, 'updateOne', { _id: req.params.id });
-    if (!writeData.modifiedCount) return res.status(404).json({ type: 'ErrorNotFound', message: 'Lead not found :/' });
-    return res.status(200).json({ type: 'write_update', result: writeData, message: 'Updated.' });
+    const data = { ...req.body, modifiedBy: req.user._id };
+    const writeData = await writeLeads(data, "updateOne", { _id: req.params.id });
+    if (!writeData.modifiedCount) return res.status(404).json({ type: "ErrorNotFound", message: "Lead not found :/" });
+    return res.status(200).json({ type: "write_update", result: writeData, message: "Updated." });
   } catch (err) {
     return handleError(err, res);
   }

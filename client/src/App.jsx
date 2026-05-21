@@ -18,8 +18,10 @@ import KanbanBoard from "./components/dashboard/kanban.jsx";
 import ProfilePage from "./components/profile/ProfilePage.jsx";
 import CompanyDetails from "./components/entities/companies/CompanyDetails.jsx";
 import CompaniesList from "./components/entities/companies/CompaniesList.jsx";
+import DealsList from "./components/entities/deals/list.jsx";
+import ContactsList from "./components/entities/contacts/ContactsList.jsx";
 
-import { BrowserRouter, Route, Routes } from "react-router-dom/dist";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { useState } from "react";
 
 import "./styles/index.css";
@@ -51,6 +53,7 @@ export default function App() {
             </GridItem>
             <GridItem area="main" overflow="auto">
               <Routes>
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
                 <Route
                   path="/profile"
                   element={
@@ -130,6 +133,33 @@ export default function App() {
                   element={
                     <AuthenticatedRoute>
                       <CompanyDetails />
+                    </AuthenticatedRoute>
+                  }
+                  errorElement={<GeneralError />}
+                />
+                <Route
+                  path="/deals"
+                  element={
+                    <AuthenticatedRoute>
+                      <DealsList />
+                    </AuthenticatedRoute>
+                  }
+                  errorElement={<GeneralError />}
+                />
+                <Route
+                  path="/contacts"
+                  element={
+                    <AuthenticatedRoute>
+                      <ContactsList />
+                    </AuthenticatedRoute>
+                  }
+                  errorElement={<GeneralError />}
+                />
+                <Route
+                  path="/stats"
+                  element={
+                    <AuthenticatedRoute>
+                      <Dashboard />
                     </AuthenticatedRoute>
                   }
                   errorElement={<GeneralError />}

@@ -96,6 +96,18 @@ const LeadSchema = new mongoose.Schema(
       type: String,
       enum: ["Not Contacted", "Not Qualified", "Qualified", "Contacted", "Lost Lead"],
     }, // Sales funnel stages
+    priority: {
+      type: String,
+      enum: ["High", "Medium", "Low"],
+      default: "Medium",
+    },
+    followUpDate: {
+      type: Date,
+    },
+    lastUpdatedAt: {
+      type: Date,
+      default: Date.now,
+    },
     industry: {
       type: String,
       trim: true,
@@ -161,8 +173,34 @@ const LeadSchema = new mongoose.Schema(
           return `${this.firstName} ${this.lastName}`;
         },
       },
+      dynamicStatus: {
+        get() {
+          const hours = (new Date() - this.updatedAt) / (1000 * 60 * 60);
+          if (hours > 48) return "At Risk";
+          if (hours > 24) return "Pending";
+          return "Active";
+        },
+      },
+      followUpMissed: {
+        get() {
+          return this.followUpDate && new Date(this.followUpDate) < new Date();
+        },
+      },
+      smartPriority: {
+        get() {
+          const hours = (new Date() - this.updatedAt) / (1000 * 60 * 60);
+          if (hours < 24) return "High";
+          if (hours > 72) return "Low";
+          return "Medium";
+        },
+      },
     },
   },
 );
+
+LeadSchema.pre("save", function updateLastUpdatedAt(next) {
+  this.lastUpdatedAt = Date.now();
+  next();
+});
 
 module.exports = mongoose.model("Lead", LeadSchema);

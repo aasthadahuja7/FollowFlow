@@ -11,7 +11,7 @@ export const snazApi = createApi({
     // },
     credentials: "include",
   }),
-  tagTypes: ["Task", "Company", "Auth", "User", "Deal"],
+  tagTypes: ["Task", "Company", "Auth", "User", "Deal", "Lead"],
   endpoints: (builder) => ({
     login: builder.mutation({
       query: (credentials) => ({

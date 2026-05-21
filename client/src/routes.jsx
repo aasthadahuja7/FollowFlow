@@ -17,10 +17,13 @@ import Root from "./root.jsx";
 import Index from "./components/shared/Index.jsx";
 import ContactsList from "./components/entities/contacts/ContactsList.jsx";
 import ContactDetails from "./components/entities/contacts/ContactDetails.jsx";
+import LeadsList from "./components/entities/leads/LeadsList.jsx";
 import DealList from "./components/entities/deals/list.jsx";
 import { DealDrawer } from "./components/entities/deals/drawer.jsx";
 import { ProfileForm } from "./components/profile/profile-form.jsx";
 import ProfilePage from "./pages/profile-page.jsx";
+import Dashboard from "./components/dashboard/Dashboard.jsx";
+import KanbanBoard from "./components/dashboard/kanban.jsx";
 
 const routerNT = createBrowserRouter([
   {
@@ -35,12 +38,20 @@ const routerNT = createBrowserRouter([
       {
         errorElement: <GeneralError />,
         children: [
-          { index: true, element: <Index /> },
+          { index: true, element: <Dashboard /> },
           {
             path: "/overview",
             element: (
               <AuthenticatedRoute>
-                <Index />
+                <Dashboard />
+              </AuthenticatedRoute>
+            ),
+          },
+          {
+            path: "/dashboard",
+            element: (
+              <AuthenticatedRoute>
+                <Dashboard />
               </AuthenticatedRoute>
             ),
           },
@@ -84,6 +95,14 @@ const routerNT = createBrowserRouter([
             ],
           },
           {
+            path: "/profile",
+            element: (
+              <AuthenticatedRoute>
+                <ProfilePage />
+              </AuthenticatedRoute>
+            ),
+          },
+          {
             path: "/contacts",
             element: (
               <AuthenticatedRoute>
@@ -96,6 +115,14 @@ const routerNT = createBrowserRouter([
             element: (
               <AuthenticatedRoute>
                 <ContactDetails />
+              </AuthenticatedRoute>
+            ),
+          },
+          {
+            path: "/leads",
+            element: (
+              <AuthenticatedRoute>
+                <LeadsList />
               </AuthenticatedRoute>
             ),
           },
@@ -130,6 +157,14 @@ const routerNT = createBrowserRouter([
             element: (
               <AuthenticatedRoute>
                 <Index />
+              </AuthenticatedRoute>
+            ),
+          },
+          {
+            path: "/stats",
+            element: (
+              <AuthenticatedRoute>
+                <Dashboard />
               </AuthenticatedRoute>
             ),
           },
