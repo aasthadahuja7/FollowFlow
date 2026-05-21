@@ -63,6 +63,8 @@ const leadSchema = Joi.object({
     'Contacted',
     'Lost Lead',
   ),
+  priority: Joi.string().valid('High', 'Medium', 'Low'),
+  followUpDate: Joi.date().allow(null),
   industry: Joi.string().trim().max(30),
   numberOfEmployees: Joi.number().integer().min(1),
   annualRevenue: Joi.number().precision(2),
