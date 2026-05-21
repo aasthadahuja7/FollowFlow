@@ -31,12 +31,15 @@ const port = process.env.PORT || 3000; // Use port from environment or default t
 app.use(
   cors({
     credentials: true,
-    origin: ["http://localhost:5173", "http://localhost:4173"],
+    origin: true, // Allow all origins in development/deployment for now
     methods: ["GET", "POST", "PATCH", "DELETE"],
-    // allowedHeaders: ["Content-Type", "Authorization", "x-uploadthing-version"],
     optionsSuccessStatus: 204,
   }),
 );
+
+app.get("/", (req, res) => {
+  res.status(200).send("FollowFlow API is running");
+});
 app.use(express.json()); // Parse JSON body data
 app.use(urlencoded({ extended: true })); //  Parses urlencoded bodies.
 app.use(requestLogger); // A logger for just about everything.
