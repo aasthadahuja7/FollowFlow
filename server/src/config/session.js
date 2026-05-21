@@ -31,7 +31,8 @@ module.exports = session({
   store: mongoStore,
   cookie: {
     httpOnly: true,
-    // maxAge: 1000 * 60 * 10,
+    secure: true, // Required for cross-site cookies
+    sameSite: 'none', // Required for cross-site cookies
   },
 });
 
