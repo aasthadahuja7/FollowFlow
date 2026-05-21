@@ -1,69 +1,64 @@
-Final Project | CRM @[ArkX](https://www.arkx.group/)
+# FollowFlow Lead Management System
 
-## Introduction: What is a CRM?
-[**Customer relationship management (CRM)**](https://www.salesforce.com/crm/what-is-crm/) is a technology for managing all your company’s relationships and interactions with customers and potential customers. The goal is simple: Improve business relationships to grow your business. A CRM system helps companies stay connected to customers, streamline processes, and improve profitability.
+FollowFlow is a proactive lead management solution built on the MERN stack. Designed to move beyond static data entry, this system focuses on maintaining momentum in the sales pipeline by identifying neglected opportunities and ensuring timely engagement.
 
-a **CRM system**, on the other hand is a tool that helps with contact management, sales management, agent productivity, and more. CRM tools can now be used to manage customer relationships across the entire customer lifecycle, spanning marketing, sales, digital commerce, and customer service interactions.
+## Strategic Features
 
-## Description
-Given the critical importance of such tool in modern business operations, this project builds a Customer Relationship Management (CRM) system using the MERN stack (MongoDB, Express, React, Node.js). The CRM aims to improve customer interaction management and sales efficiency for businesses, particularly focusing on **general business needs**. However, the core functionalities can be easily adapted to various industries.
+### Intelligent Lead Monitoring
+The system monitors the health of your pipeline by tracking the time elapsed since the last interaction. Leads are automatically categorized based on their engagement status:
+*   **Active**: Leads with recent updates (within 24 hours).
+*   **Pending**: Leads that have not been touched for over 24 hours.
+*   **At Risk**: Leads requiring urgent attention after 48 hours of inactivity.
 
-## Key Functionalities
-- **Contact Management**: Create, store, and manage detailed contact information for leads, customers, and other business associates.
-- **Sales Pipeline Management**: Track deals through various stages of the sales pipeline.
-- **Task Management**: Assign and track tasks related to sales, customer interactions, and other business activities, improving team collaboration and organization.
-- **Reporting**: Generate reports to gain insights into sales performance, customer trends, and identify areas for improvement.
+### Proactive Follow-Up Management
+Timely communication is critical to conversion. FollowFlow provides a dedicated system to manage follow-up schedules:
+*   **Automated Alerts**: Missed follow-up dates trigger priority alerts on the main dashboard.
+*   **Visual Indicators**: Leads with overdue tasks are highlighted within the interface to ensure they are prioritized during the next session.
 
-Please check out [ROADMAP.md](ROADMAP.md) for a full breakdown of the functionalities we aim to implement.
+### Dynamic Lead Prioritization
+To help sales teams focus their efforts effectively, the system calculates lead priority based on interaction frequency:
+*   **High Priority**: Leads with consistent, recent engagement.
+*   **Medium/Low Priority**: Leads that have gradually cooled, allowing for targeted re-engagement strategies.
 
-## Evaluation Criteria
-- Functionality: Completeness and effectiveness of the implemented features.
-- User Interface (UI) and User Experience (UX): Design, ease of use, and overall user experience.
-- Code Quality: Code structure, readability, maintainability, and adherence to best practices.
-- Documentation: Clarity and comprehensiveness of the project's documentation
-- Team Organization and Collaboration: effective communication and demonstrated collaboration through a presentation.
+### Integrated Analytics Dashboard
+The dashboard provides a high-level overview of the sales pulse, offering real-time counts of total leads, active opportunities, and critical follow-ups. This allows for data-driven decision-making without the need for manual reporting.
 
-## Installation
-**Prerequisites:** Node.js and npm (or yarn) installed on your system. You can download them from the official Node.js website: [https://nodejs.org/en](https://nodejs.org/en)
+## Technical Architecture
 
+*   **Frontend**: React.js with Chakra UI for a responsive and accessible interface.
+*   **State Management**: Redux Toolkit (RTK Query) for efficient data fetching and cache management.
+*   **Backend**: Node.js and Express.js providing a robust REST API.
+*   **Database**: MongoDB with Mongoose, utilizing virtuals for real-time status calculations.
+*   **Authentication**: Secure session-based authentication via Passport.js.
 
-1. Clone the repository:
+## Installation and Setup
 
-   ```bash
-   git clone https://github.com/spytech-arkx/mern-crm
-   ```
+### 1. Repository Setup
+```bash
+git clone https://github.com/aasthadahuja7/FollowFlow.git
+cd FollowFlow
+```
 
-2. Navigate to the project directory:
+### 2. Backend Configuration
+```bash
+cd server
+npm install
+# Configure your .env file with MONGODB_URI and SECRET_KEY
+npm run start
+```
 
-   ```bash
-   cd mern-crm
-   ```
+### 3. Frontend Configuration
+```bash
+cd ../client
+npm install
+npm run dev
+```
 
-3. Install server and client dependencies :
+## Best Practices for Users
 
-   ```bash
-   cd client
-   npm install 
-   ```
+*   **Daily Dashboard Review**: Begin each session by addressing the priority alerts and missed follow-ups listed on the dashboard.
+*   **Consistent Activity Logging**: The system's intelligence relies on interaction data. Ensure all client touches are logged to maintain accurate priority and status rankings.
+*   **Integrated Search**: Utilize the search functionality to navigate large lead databases efficiently.
 
-    ```bash
-   cd server
-   npm install 
-   ```
-
-4. Create a local `.env` based of the `.env.example` or use the normalized version found @Discord.
-
-5. run both servers: 
-   ```bash
-   # mern-crm/server
-   nodemon
-   ```
-
-    ```bash
-   # mern-crm/client
-   node --run dev # (Node v22.0.0)
-   npm run dev # if not
-   ```
-
-## Contributing
-Please check out the [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines about how to contribute to the CRM project's codebase.
+---
+FollowFlow aims to bridge the gap between simple contact storage and active sales enablement.
